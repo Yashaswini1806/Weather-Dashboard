@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Real-time weather dashboard using JavaScript Fetch API and Open-Meteo REST API"
+    >
+
+    <title>WeatherFlow | Live Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">☁️</div>
+
+                <div>
+                    <h1>WeatherFlow</h1>
+                    <p>Live weather at your fingertips</p>
+                </div>
+            </div>
+
+            <div class="live-status">
+                <span class="status-dot"></span>
+                Live Data
+            </div>
+        </header>
+
+
+        <main>
+
+            <section class="search-section">
+
+                <div class="search-heading">
+                    <p class="eyebrow">WEATHER DASHBOARD</p>
+
+                    <h2>
+                        Check the weather
+                        <span>anywhere.</span>
+                    </h2>
+
+                    <p>
+                        Search for any city to get current weather
+                        conditions and live atmospheric data.
+                    </p>
+                </div>
+
+                <form id="searchForm" class="search-box">
+
+                    <div class="input-wrapper">
+                        <span class="search-icon">⌕</span>
+
+                        <input
+                            type="text"
+                            id="cityInput"
+                            placeholder="Enter city name..."
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" id="searchButton">
+                        <span>Search</span>
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div id="errorMessage" class="error-message"></div>
+
+            </section>
+
+
+            <div id="loading" class="loading">
+
+                <div class="spinner"></div>
+
+                <p>Fetching weather data...</p>
+
+            </div>
+
+
+            <section id="weatherDashboard" class="weather-dashboard hidden">
+
+                <div class="main-weather-card">
+
+                    <div class="location-info">
+
+                        <div>
+                            <p class="location-label">CURRENT WEATHER</p>
+
+                            <h2 id="cityName">Bengaluru</h2>
+
+                            <p id="countryName">India</p>
+                        </div>
+
+                        <div class="weather-time">
+                            <span id="currentTime">--:--</span>
+                            <small>Local time</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="temperature-section">
+
+                        <div id="weatherIcon" class="weather-icon">
+                            ☀️
+                        </div>
+
+                        <div class="temperature">
+                            <span id="temperature">--</span>
+                            <sup>°C</sup>
+                        </div>
+
+                    </div>
+
+
+                    <div class="weather-condition">
+
+                        <h3 id="weatherDescription">
+                            Clear Sky
+                        </h3>
+
+                        <p id="feelsLike">
+                            Feels like --°C
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="metrics-grid">
+
+                    <article class="metric-card">
+
+                        <div class="metric-icon humidity-icon">
+                            💧
+                        </div>
+
+                        <div class="metric-content">
+
+                            <p>Humidity</p>
+
+                            <h3>
+                                <span id="humidity">--</span>%
+                            </h3>
+
+                            <small>Relative humidity</small>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="metric-card">
+
+                        <div class="metric-icon wind-icon">
+                            💨
+                        </div>
+
+                        <div class="metric-content">
+
+                            <p>Wind Speed</p>
+
+                            <h3>
+                                <span id="windSpeed">--</span>
+                                <small class="unit"> km/h</small>
+                            </h3>
+
+                            <small id="windDirection">
+                                Wind direction: --
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="metric-card">
+
+                        <div class="metric-icon pressure-icon">
+                            🌡️
+                        </div>
+
+                        <div class="metric-content">
+
+                            <p>Pressure</p>
+
+                            <h3>
+                                <span id="pressure">--</span>
+                                <small class="unit"> hPa</small>
+                            </h3>
+
+                            <small>Surface pressure</small>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="metric-card">
+
+                        <div class="metric-icon rain-icon">
+                            🌧️
+                        </div>
+
+                        <div class="metric-content">
+
+                            <p>Precipitation</p>
+
+                            <h3>
+                                <span id="precipitation">--</span>
+                                <small class="unit"> mm</small>
+                            </h3>
+
+                            <small>Current precipitation</small>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <div class="additional-info">
+
+                    <div class="info-card">
+
+                        <div class="info-title">
+                            <span>📍</span>
+                            Location Details
+                        </div>
+
+                        <div class="info-row">
+                            <span>Latitude</span>
+                            <strong id="latitude">--</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Longitude</span>
+                            <strong id="longitude">--</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Timezone</span>
+                            <strong id="timezone">--</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <div class="info-title">
+                            <span>🕐</span>
+                            Data Information
+                        </div>
+
+                        <div class="info-row">
+                            <span>Last Updated</span>
+                            <strong id="lastUpdated">--</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Temperature</span>
+                            <strong>°C</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Wind Speed</span>
+                            <strong>km/h</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section id="welcomeState" class="welcome-state">
+
+                <div class="welcome-icon">
+                    🌤️
+                </div>
+
+                <h2>Ready to explore?</h2>
+
+                <p>
+                    Enter a city name above to see its current
+                    weather conditions.
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <footer class="footer">
+
+            <p>
+                WeatherFlow
+                <span>•</span>
+                Powered by Open-Meteo
+            </p>
+
+            <p>
+                Built with HTML, CSS & JavaScript
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
